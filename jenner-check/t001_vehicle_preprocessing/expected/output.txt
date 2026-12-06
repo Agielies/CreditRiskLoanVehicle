@@ -1,0 +1,438 @@
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     1
+
+
+
+                                                                                                 Mobile
+                                                                                                   No_
+       disbursed_    asset_             supplier_    manufacturer_    Employment_      State_     Avl_     Aadhar_
+Obs      amount       cost      ltv         id             id         Type               ID       Flag       flag
+
+  1       52122       74789    76.59      22807            51         Self employed       4         1         1
+  2       45223       79845    93.51      22808            45         Salaried            6         1         0
+  3       69628       66035    83.87      22808            51         Salaried            9         1         0
+  4       40659       64630    74.95      22807            45         Self employed       6         1         0
+  5       44532       67379    73.19      22808            51         Salaried            6         1         0
+  6       60178       74307    82.13      22808            86                             9         1         0
+  7       46070       65245    86.53      22808            86         Salaried            4         1         0
+  8       61306       62144    90.97      22808            45         Self employed       4         1         1
+  9       40152       70641    93.01      22808            51         Salaried            9         1         1
+ 10       45630       71488    70.50      22807            51         Salaried            4         1         1
+
+
+
+                                                                                             PRI_
+               Voter                             PERFORM_                                    NO_       PRI_       PRI_
+       PAN_     ID_     Driving_    Passport_      CNS_      PERFORM_CNS_                    OF_     ACTIVE_    OVERDUE_
+Obs    flag     flag      flag         flag        SCORE     SCORE_DESCRIPTION              ACCTS     ACCTS       ACCTS
+
+  1      1       1          0           0             0      No Bureau History Available      0         0           0
+  2      1       0          0           0             0      No Bureau History Available      0         0           0
+  3      1       0          0           0           608      C-Very Low Risk                  4         1           0
+  4      0       0          0           0             0      No Bureau History Available      0         0           0
+  5      1       0          0           0           598      F-Low Risk                       2         1           0
+  6      0       1          0           0             0      No Bureau History Available      0         0           0
+  7      1       0          0           0             0      No Bureau History Available      0         0           0
+  8      0       1          0           0           641      A-Very Low Risk                  4         1           0
+  9      0       0          0           0           597      C-Very Low Risk                  4         1           1
+ 10      0       0          0           0           503      C-Very Low Risk                  1         1           0
+
+
+
+                                                 SEC_
+         PRI_          PRI_          PRI_        NO_       SEC_       SEC_        SEC_          SEC_          SEC_
+       CURRENT_    SANCTIONED_    DISBURSED_     OF_     ACTIVE_    OVERDUE_    CURRENT_    SANCTIONED_    DISBURSED_
+Obs     BALANCE       AMOUNT        AMOUNT      ACCTS     ACCTS       ACCTS      BALANCE       AMOUNT        AMOUNT
+
+  1          0             0             0        0         0           0           0            0              0
+  2          0             0             0        0         0           0           0            0              0
+  3       8316        126352        223852        0         0           0           0            0              0
+  4          0             0             0        0         0           0           0            0              0
+  5      34152         39712         71882        0         0           0           0            0              0
+  6          0             0             0        0         0           0           0            0              0
+  7          0             0             0        0         0           0           0            0              0
+  8      77264         33996        110432        0         0           0           0            0              0
+  9      37616         31456        212384        0         0           0           0            0              0
+ 10       6466          8009         35037        0         0           0           0            0              0
+
+                               NEW_
+                              ACCTS_
+                                IN_     DELINQUENT_
+       PRIMARY_      SEC_      LAST_       ACCTS_                              Ave_    Cre_
+        INSTAL_    INSTAL_     SIX_       IN_LAST_       NO_OF_      loan_     Acc_    His_
+Obs       AMT        AMT      MONTHS      SIX_MON      INQUIRIES    default     Age     Len    Age
+
+  1         0         0          0           0             2           0         0       2      40
+  2         0         0          0           0             2           0         0       4      36
+  3      5232         0          0           0             0           0        45      19      26
+  4         0         0          0           0             0           0         0       8      36
+  5      1388         0          0           0             1           0        29      24      45
+  6         0         0          0           0             1           0         0       7      29
+  7         0         0          0           0             2           1         0      10      30
+  8      2388         0          0           0             1           0         5      68      42
+  9      2000         0          0           0             0           0        38      12      34
+ 10      1817         0          0           0             0           1        47       1      29
+
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     2
+
+                                                  The MEANS Procedure
+
+ Variable                             N    N Miss          Minimum           Maximum             Mean           Median
+ ---------------------------------------------------------------------------------------------------------------------
+ disbursed_amount                    30         0    40152.0000000     69628.0000000    53444.5333333    51395.0000000
+ asset_cost                          30         0    55245.0000000     79845.0000000    68858.3333333    69527.5000000
+ ltv                                 30         0       61.4700000        93.9100000       77.7766667       76.9600000
+ Age                                 30         0       26.0000000        48.0000000       35.1666667       36.0000000
+ PERFORM_CNS_SCORE                   30         0        0.0000000       801.0000000      252.1333333        0.0000000
+ PRI_NO_OF_ACCTS                     30         0        0.0000000         4.0000000        1.0666667        0.0000000
+ PRI_ACTIVE_ACCTS                    30         0        0.0000000         1.0000000        0.4666667        0.0000000
+ PRI_OVERDUE_ACCTS                   30         0        0.0000000         1.0000000        0.2000000        0.0000000
+ PRI_CURRENT_BALANCE                 30         0        0.0000000    118772.0000000    16576.3333333        0.0000000
+ PRI_SANCTIONED_AMOUNT               30         0        0.0000000    152844.0000000    24511.4000000        0.0000000
+ PRI_DISBURSED_AMOUNT                30         0        0.0000000    223852.0000000    34152.7000000        0.0000000
+ SEC_NO_OF_ACCTS                     30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_ACTIVE_ACCTS                    30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_OVERDUE_ACCTS                   30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_CURRENT_BALANCE                 30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_SANCTIONED_AMOUNT               30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_DISBURSED_AMOUNT                30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ PRIMARY_INSTAL_AMT                  30         0        0.0000000      5232.0000000     1012.3000000        0.0000000
+ SEC_INSTAL_AMT                      30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ NEW_ACCTS_IN_LAST_SIX_MONTHS        30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ DELINQUENT_ACCTS_IN_LAST_SIX_MON    30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ Ave_Acc_Age                         30         0        0.0000000        47.0000000       12.8000000        0.0000000
+ Cre_His_Len                         30         0        0.0000000        68.0000000       18.0666667        7.5000000
+ NO_OF_INQUIRIES                     30         0        0.0000000         2.0000000        1.0666667        1.0000000
+ ---------------------------------------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          Employment_Type    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Salaried                 17       70.83            17        70.83
+                          Self employed             7       29.17            24       100.00
+
+                                                 Frequency Missing = 6
+
+                                                                  Cumulative    Cumulative
+                             State_ID    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    4          10       33.33            10        33.33
+                                    6          12       40.00            22        73.33
+                                    9           8       26.67            30       100.00
+
+                                                                             Cumulative    Cumulative
+                   PERFORM_CNS_SCORE_DESCRIPTION    Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   A-Very Low Risk                         4       13.33             4        13.33
+                   C-Very Low Risk                         5       16.67             9        30.00
+                   F-Low Risk                              4       13.33            13        43.33
+                   I-Medium Risk                           1        3.33            14        46.67
+                   No Bureau History Available            16       53.33            30       100.00
+
+                                                                    Cumulative    Cumulative
+                            Aadhar_flag    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0          13       43.33            13        43.33
+                                      1          17       56.67            30       100.00
+
+                                                                  Cumulative    Cumulative
+                             PAN_flag    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0          13       43.33            13        43.33
+                                    1          17       56.67            30       100.00
+
+                                                                    Cumulative    Cumulative
+                           VoterID_flag    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          22       73.33            22        73.33
+                                      1           8       26.67            30       100.00
+
+                                                                    Cumulative    Cumulative
+                           Driving_flag    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          30      100.00            30       100.00
+
+                                                                     Cumulative    Cumulative
+                           Passport_flag    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          30      100.00            30       100.00
+
+                                                                       Cumulative    Cumulative
+                         MobileNo_Avl_Flag    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         1          30      100.00            30       100.00
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           loan_default    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          19       63.33            19        63.33
+                                      1          11       36.67            30       100.00
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            supplier_id    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                  22807          11       36.67            11        36.67
+                                  22808          19       63.33            30       100.00
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                              Variable:  PERFORM_CNS_SCORE
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               252.133333    Sum Observations          7564
+                            Std Deviation      288.831383    Variance            83423.5678
+                            Skewness           0.44505167    Kurtosis            -1.5399368
+                            Uncorrected SS        4326420    Corrected SS        2419283.47
+                            Coeff Variation    114.555017    Std Error Mean      52.7331546
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     252.1333     Std Deviation          288.83138
+                                 Median     0.0000     Variance                   83424
+                                 Mode       0.0000     Range                  801.00000
+                                                       Interquartile Range    503.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  4.781306    Pr > |t|    <.0001
+                                    Sign           M         7    Pr >= |M|   0.0001
+                                    Signed Rank    S      52.5    Pr >= |S|   0.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         801
+                                                99%              801
+                                                95%              701
+                                                90%              635
+                                                75% Q3           503
+                                                50% Median         0
+                                                25% Q1             0
+                                                10%                0
+                                                5%                 0
+                                                1%                 0
+                                                0% Min             0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        30       608         3
+                                                0        28       629        18
+                                                0        27       641         8
+                                                0        25       701        22
+                                                0        24       801        20
+
+
+
+
+      Fitted Normal Distribution for PERFORM_CNS_SCORE
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        252.1333
+Std Dev     Sigma     288.8314
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.34198626   Pr > D        <0.010
+Cramer-von Mises    W-Sq    0.52785175   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    3.07294464   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000   -419.78894
+     5.0      0.00000   -222.95201
+    10.0      0.00000   -118.01898
+    25.0      0.00000     57.31953
+    50.0      0.00000    252.13333
+    75.0    503.00000    446.94714
+    90.0    635.00000    622.28564
+    95.0    701.00000    727.21868
+    99.0    801.00000    924.05561
+
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     7
+
+                                                The UNIVARIATE Procedure
+                                              Variable:  PERFORM_CNS_SCORE
+
+                                                        Moments
+
+                            N                          14    Sum Weights                 14
+                            Mean               540.285714    Sum Observations          7564
+                            Std Deviation      135.787973    Variance            18438.3736
+                            Skewness           0.16266629    Kurtosis            -0.5809399
+                            Uncorrected SS        4326420    Corrected SS        239698.857
+                            Coeff Variation    25.1326233    Std Error Mean      36.2908623
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     540.2857     Std Deviation          135.78797
+                                 Median   550.0000     Variance                   18438
+                                 Mode           .      Range                  467.00000
+                                                       Interquartile Range    177.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  14.88765    Pr > |t|    <.0001
+                                    Sign           M         7    Pr >= |M|   0.0001
+                                    Signed Rank    S      52.5    Pr >= |S|   0.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max         801
+                                                99%              801
+                                                95%              801
+                                                90%              701
+                                                75% Q3           629
+                                                50% Median       550
+                                                25% Q1           452
+                                                10%              362
+                                                5%               334
+                                                1%               334
+                                                0% Min           334
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                              334        13       608         1
+                                              362         7       629         9
+                                              381         6       641         3
+                                              452         8       701        11
+                                              468        14       801        10
+
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          Employment_Type    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Missing                   6       20.00             6        20.00
+                          Salaried                 17       56.67            23        76.67
+                          Self employed             7       23.33            30       100.00
+
+                                                                  Cumulative    Cumulative
+                             State_ID    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    4          10       33.33            10        33.33
+                                    6          12       40.00            22        73.33
+                                    9           8       26.67            30       100.00
+
+                                                                             Cumulative    Cumulative
+                   PERFORM_CNS_SCORE_DESCRIPTION    Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   A-Very Low Risk                         4       13.33             4        13.33
+                   C-Very Low Risk                         5       16.67             9        30.00
+                   F-Low Risk                              4       13.33            13        43.33
+                   I-Medium Risk                           1        3.33            14        46.67
+                   No Bureau History Available            16       53.33            30       100.00
+
+                                                                    Cumulative    Cumulative
+                            Aadhar_flag    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0          13       43.33            13        43.33
+                                      1          17       56.67            30       100.00
+
+                                                                  Cumulative    Cumulative
+                             PAN_flag    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0          13       43.33            13        43.33
+                                    1          17       56.67            30       100.00
+
+                                                                    Cumulative    Cumulative
+                           VoterID_flag    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          22       73.33            22        73.33
+                                      1           8       26.67            30       100.00
+
+                                                                    Cumulative    Cumulative
+                           Driving_flag    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          30      100.00            30       100.00
+
+                                                                     Cumulative    Cumulative
+                           Passport_flag    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          30      100.00            30       100.00
+
+                                                                       Cumulative    Cumulative
+                         MobileNo_Avl_Flag    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         1          30      100.00            30       100.00
+
+                                                   The Jenner System                14:18 Sunday, December 6, 2026     9
+
+                                                  The MEANS Procedure
+
+ Variable                             N    N Miss          Minimum           Maximum             Mean           Median
+ ---------------------------------------------------------------------------------------------------------------------
+ disbursed_amount                    30         0    40152.0000000     69628.0000000    53444.5333333    51395.0000000
+ asset_cost                          30         0    55245.0000000     79845.0000000    68858.3333333    69527.5000000
+ ltv                                 30         0       61.4700000        93.9100000       77.7766667       76.9600000
+ Age                                 30         0       26.0000000        48.0000000       35.1666667       36.0000000
+ PERFORM_CNS_SCORE                   30         0        0.0000000       801.0000000      252.1333333        0.0000000
+ PRI_NO_OF_ACCTS                     30         0        0.0000000         4.0000000        1.0666667        0.0000000
+ PRI_ACTIVE_ACCTS                    30         0        0.0000000         1.0000000        0.4666667        0.0000000
+ PRI_OVERDUE_ACCTS                   30         0        0.0000000         1.0000000        0.2000000        0.0000000
+ PRI_CURRENT_BALANCE                 30         0        0.0000000    118772.0000000    16576.3333333        0.0000000
+ PRI_SANCTIONED_AMOUNT               30         0        0.0000000    152844.0000000    24511.4000000        0.0000000
+ PRI_DISBURSED_AMOUNT                30         0        0.0000000    223852.0000000    34152.7000000        0.0000000
+ SEC_NO_OF_ACCTS                     30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_ACTIVE_ACCTS                    30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_OVERDUE_ACCTS                   30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_CURRENT_BALANCE                 30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_SANCTIONED_AMOUNT               30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ SEC_DISBURSED_AMOUNT                30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ PRIMARY_INSTAL_AMT                  30         0        0.0000000      5232.0000000     1012.3000000        0.0000000
+ SEC_INSTAL_AMT                      30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ NEW_ACCTS_IN_LAST_SIX_MONTHS        30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ DELINQUENT_ACCTS_IN_LAST_SIX_MON    30         0        0.0000000         0.0000000        0.0000000        0.0000000
+ Ave_Acc_Age                         30         0        0.0000000        47.0000000       12.8000000        0.0000000
+ Cre_His_Len                         30         0        0.0000000        68.0000000       18.0666667        7.5000000
+ NO_OF_INQUIRIES                     30         0        0.0000000         2.0000000        1.0666667        1.0000000
+ Cns_Score                           30         0      334.0000000       801.0000000      465.4666667      400.0000000
+ ---------------------------------------------------------------------------------------------------------------------
+
