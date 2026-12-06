@@ -1,0 +1,175 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* importing data set */
+4          data vehicle;
+5          infile datalines dsd dlm=',' truncover;
+6          informat Date_of_Birth ddmmyy8. DisbursalDate ddmmyy8.;
+7          format Date_of_Birth DisbursalDate date9.;
+8          input UniqueID disbursed_amount asset_cost ltv branch_id supplier_id manufacturer_id Current_pincode_ID Date_of_Birth Employment_Type:$13. DisbursalDate State_ID Employee_code_ID MobileNo_Avl_Flag Aadhar_flag PAN_flag VoterID_flag Driving_flag Passport_flag PERFORM_CNS_SCORE PERFORM_CNS_SCORE_DESCRIPTION:$30. PRI_NO_OF_ACCTS PRI_ACTIVE_ACCTS PRI_OVERDUE_ACCTS PRI_CURRENT_BALANCE PRI_SANCTIONED_AMOUNT PRI_DISBURSED_AMOUNT SEC_NO_OF_ACCTS SEC_ACTIVE_ACCTS SEC_OVERDUE_ACCTS SEC_CURRENT_BALANCE SEC_SANCTIONED_AMOUNT SEC_DISBURSED_AMOUNT PRIMARY_INSTAL_AMT SEC_INSTAL_AMT NEW_ACCTS_IN_LAST_SIX_MONTHS DELINQUENT_ACCTS_IN_LAST_SIX_MON AVERAGE_ACCT_AGE:$12. CREDIT_HISTORY_LENGTH:$12. NO_OF_INQUIRIES loan_default;
+9          datalines;
+40         ;
+41         run;
+NOTE: DATA WORK.VEHICLE
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.VEHICLE has 30 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         /*dropping variables with no predictive ability through judgemental approach */
+44
+45
+46         /*processing AVERAGE_ACCT_AGE CREDIT_HISTORY_LENGTH into numeric inputs as months and Date of birth into Age*/
+47
+48         data vehicle1;
+49         set vehicle;
+50         month = substr(AVERAGE_ACCT_AGE,index(AVERAGE_ACCT_AGE,'m')-2,2);
+51         year = substr(AVERAGE_ACCT_AGE,1,1);
+52         Ave_Acc_Age = year*12 + month;
+53
+54         month1 = substr(CREDIT_HISTORY_LENGTH ,index(CREDIT_HISTORY_LENGTH ,'m')-2,2);
+55         year1 = substr(CREDIT_HISTORY_LENGTH ,1,1);
+56         Cre_His_Len = year1*12 + month1;
+57
+58         Age = year(DisbursalDate)-  year(Date_of_Birth);
+59
+60         drop AVERAGE_ACCT_AGE CREDIT_HISTORY_LENGTH month month1 year year1 Date_of_Birth;
+61         run;
+NOTE: DATA WORK.VEHICLE1
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      52:15   52:25   56:15   56:26
+
+NOTE: There were 30 observations read from the data set WORK.VEHICLE.
+NOTE: The data set WORK.VEHICLE1 has 30 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+62
+63
+64
+65
+66         data vehicle2;
+67         set vehicle1  ;
+68         drop UniqueID branch_id  Current_pincode_ID Employee_code_ID DisbursalDate;
+69         run;
+NOTE: DATA WORK.VEHICLE2
+
+
+NOTE: There were 30 observations read from the data set WORK.VEHICLE1.
+NOTE: The data set WORK.VEHICLE2 has 30 observations and 36 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71
+72         proc print data = vehicle2 (obs=10);
+73         run;
+NOTE: PROC PRINT data=WORK.VEHICLE2
+
+
+NOTE: There were 10 observations read from the data set WORK.VEHICLE2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74         /*defining variables into numeric, categorical-ordinal binary*/
+75
+76         %let num = disbursed_amount asset_cost ltv Age PERFORM_CNS_SCORE PRI_NO_OF_ACCTS PRI_ACTIVE_ACCTS PRI_OVERDUE_ACCTS PRI_CURRENT_BALANCE PRI_SANCTIONED_AMOUNT PRI_DISBURSED_AMOUNT SEC_NO_OF_ACCTS SEC_ACTIVE_ACCTS SEC_OVERDUE_ACCTS SEC_CURRENT_BALANCE SEC_SANCTIONED_AMOUNT SEC_DISBURSED_AMOUNT PRIMARY_INSTAL_AMT SEC_INSTAL_AMT NEW_ACCTS_IN_LAST_SIX_MONTHS DELINQUENT_ACCTS_IN_LAST_SIX_MON Ave_Acc_Age Cre_His_Len NO_OF_INQUIRIES ;
+77         %let category = Employment_Type  State_ID PERFORM_CNS_SCORE_DESCRIPTION;
+78         %let binary =  Aadhar_flag PAN_flag VoterID_flag Driving_flag Passport_flag MobileNo_Avl_Flag ;
+79
+80         /* checking for missing variables */
+81         proc means data = vehicle2 n nmiss min max mean median;
+82         var &num;
+83         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+84
+85         proc freq data = vehicle2;
+86         tables &category &binary;
+87         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+88
+89         proc freq data = vehicle2;
+90         tables loan_default;
+91         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+92
+93         proc freq data = vehicle2;
+94         tables supplier_id;
+95         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+96
+97
+98         /* imputing missing values for employment type and dropping mobile vlag since it is one for each one */
+99         data vehicle3;
+100        set vehicle2;
+101        if Employment_Type =  "" then Employment_Type = "Missing";
+102        if Employment_Type =  "Salaried" then Employ_Sal = 1;
+103        else Employ_Sal = 0;
+104        if Employment_Type =  "Self employed" then Employ_Self = 1;
+105        else Employ_Self = 0;
+106        if Employment_Type =  "Missing" then Employ_Mis = 1;
+107        else Employ_Mis= 0;
+108        run;
+NOTE: DATA WORK.VEHICLE3
+
+
+NOTE: There were 30 observations read from the data set WORK.VEHICLE2.
+NOTE: The data set WORK.VEHICLE3 has 30 observations and 39 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+109
+110        PROC UNIVARIATE DATA = vehicle3;
+111        var PERFORM_CNS_SCORE ;
+112        HISTOGRAM PERFORM_CNS_SCORE  / NORMAL;
+113        RUN;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_perform_cns_score.svg
+114        proc univariate data =  vehicle3;
+115        var PERFORM_CNS_SCORE ;
+116        where PERFORM_CNS_SCORE >= 300;
+117        run;
+NOTE: PROC UNIVARIATE
+118
+119
+120
+121        /*from the data we can see the lowest score is 300 so all accounts that have scores less than this will
+122        data*/
+123        data vehicle4;
+124        set vehicle3;
+125        if PERFORM_CNS_SCORE < 300then Cns_Score = 400;
+126        if PERFORM_CNS_SCORE < 300then Cred_Hist = 0;
+127        else Cred_hist = 1;
+128        if PERFORM_CNS_SCORE >= 300 then Cns_Score = PERFORM_CNS_SCORE ;
+129        run;
+NOTE: DATA WORK.VEHICLE4
+
+
+NOTE: There were 30 observations read from the data set WORK.VEHICLE3.
+NOTE: The data set WORK.VEHICLE4 has 30 observations and 41 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+130
+131        proc freq data = vehicle4;
+132        tables &category &binary;
+133        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+134
+135        proc means data = vehicle4 n nmiss min max mean median;
+136        var &num Cns_Score;
+137        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+138
+139
+140
